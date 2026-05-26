@@ -1,0 +1,70 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCourses } from '../../lib/sanityClient.js';
+
+const courses = await getCourses();
+
+// Extract unique categories
+const categories = ['All', ...new Set(courses.map(course => course.category))];
+---
+
+<Layout title="Upskilling Courses | Coastline Creative Co.">
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden py-24 sm:py-32 bg-[#F5F5F0]">
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#1B4F72/5_1px,transparent_1px),linear-gradient(to_bottom,#1B4F72/5_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+    
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+      <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold bg-[#F39C12]/10 text-[#F39C12] mb-6">
+        🎓 Academics & Upskilling
+      </span>
+      <h1 class="font-heading text-5xl sm:text-7xl font-extrabold tracking-tight text-[#1A1A1A] max-w-4xl mx-auto leading-[1.1] mb-8">
+        Learn Marketing <span class="text-[#1B4F72] relative inline-block">From Execs<span class="absolute bottom-1 left-0 w-full h-3 bg-[#F39C12]/30 -z-10"></span></span>
+      </h1>
+      <p class="font-body text-lg sm:text-xl text-[#1A1A1A]/70 max-w-2xl mx-auto leading-relaxed">
+        No academic theories. Direct playbook instructions sold to freelancers and small business owners running retail or service brands in Kerala.
+      </p>
+    </div>
+  </section>
+
+  <!-- Courses Grid with Category Filtering -->
+  <section class="py-24 bg-[#F5F5F0]/50 border-t border-[#1B4F72]/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      
+      {/* Category Pills (Static representation - full interactivity can be handled client-side or simple SSR links) */}
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-16">
+        {categories.map((category) => (
+          <button 
+            class="px-5 py-2.5 rounded-full text-sm font-semibold transition-custom bg-[#F5F5F0] text-[#1A1A1A]/80 border border-[#1B4F72]/10 hover:border-[#1B4F72] hover:text-[#1B4F72]"
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {courses.map((course) => (
+          <div class="bg-[#F5F5F0] rounded-2xl overflow-hidden border border-[#1B4F72]/10 transition-custom hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between h-full">
+            <div class="p-8">
+              <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-[#F39C12]/10 text-[#F39C12] rounded-md mb-4">{course.category}</span>
+              <h3 class="font-heading text-xl font-bold text-[#1A1A1A] mb-3">{course.title}</h3>
+              <p class="font-body text-sm text-[#1A1A1A]/70 leading-relaxed mb-6">{course.description}</p>
+            </div>
+            
+            <div class="p-8 pt-0 border-t border-[#1B4F72]/10 mt-auto">
+              <div class="flex items-center justify-between mb-6 pt-4">
+                <span class="text-[#1A1A1A]/50 text-xs font-semibold">🕒 {course.duration}</span>
+                <span class="text-[#1B4F72] font-heading font-extrabold text-lg">{course.price}</span>
+              </div>
+              <a 
+                href={`/courses/${course.id}`} 
+                class="block w-full text-center py-3 rounded-xl bg-[#1B4F72] text-[#F5F5F0] font-heading font-semibold text-sm transition-custom hover:bg-[#1B4F72]/90"
+              >
+                View Syllabus
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

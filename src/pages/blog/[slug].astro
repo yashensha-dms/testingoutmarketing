@@ -1,0 +1,87 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getBlogPosts } from '../../lib/sanityClient.js';
+
+export async function getStaticPaths() {
+  const blogs = await getBlogPosts();
+  return blogs.map((blog) => ({
+    params: { slug: blog.id },
+    props: { blog },
+  }));
+}
+
+const { blog } = Astro.props;
+
+// Mock full post content paragraphs depending on the blog ID
+const articleContents = {
+  'kerala-retail-marketing-trends-2026': [
+    "Retail in Kerala has underwent a massive structural shift over the last few years. Customers are no longer walking down commercial streets looking for storefront signages; they are scrolling through Instagram looking for local recommendations. In 2026, building local resonance requires localized organic assets.",
+    "First, retail brands are utilizing Malayalam-English mixed captions. Textbooks tell you to write formal, grammatically perfect English. However, modern engagement charts prove that regional dialects and tanglish voice notes drive the highest conversation conversions. Customers buy from brands that speak like their friends.",
+    "Second, retail owners are optimizing for immediate WhatsApp closures. Rather than driving local traffic to complex e-commerce checkouts, successful Kerala brands are using Instagram Direct Messages and simple WhatsApp Business Catalog API integrations to close sales within minutes. It is personal, local, and extremely high-converting."
+  ],
+  'mastering-meta-ads-real-estate-kochi': [
+    "Kochi's real estate ecosystem is booming, but the competition is fierce. Developers are spending lakhs on print ads and billboards, but smart performance marketers are capturing high-quality leads at a fraction of the cost using structured Meta campaigns.",
+    "A major error developers make is targeting too broadly. In real estate, location specificity is critical. Successful campaigns target NRI clusters (such as GCC countries like UAE and Qatar) with highly tailored messaging focused on luxury amenities, rental yields, and smart investment security.",
+    "To drive quality conversions, ensure your ad visuals feature actual walkthrough reels rather than static 3D renderings. Users want transparency. Pair this with instant lead forms that ask clarifying questions (like budget range and expected timeline) to filter out casual scrollers before your sales team reaches out."
+  ],
+  'why-your-business-needs-malayalam-english-mix': [
+    "If your brand sounds like a formal brochure, you are missing out on the biggest demographic in Kerala: active social media buyers under 35. Authentic communication is about matching the rhythm of local conversations.",
+    "Tanglish—the fluid blend of Malayalam and English—is the natural language of Kochi. It bridges trust and modern appeal. When you write reels scripts or social media captions using this mix, you strip away the corporate barrier.",
+    "Start by checking your current copy. Remove dry phrases like 'We offer the best premium services' and replace them with localized hooks that speak directly to regional pain points. Your engagement and DM conversion metrics will show the difference."
+  ]
+};
+
+const paragraphs = articleContents[blog.id] || [
+  "This is a preview of the full article content managed directly via your Sanity CMS dashboard. Client editors can modify, rewrite, and publish detailed insights without writing any code.",
+  "Leverage our courses and agency services to accelerate your growth. Coastline Creative Co. stands ready to scale your online footprint."
+];
+---
+
+<Layout title={`${blog.title} | Coastline Creative Co.`}>
+  <article class="bg-[#F5F5F0] min-h-screen py-16 sm:py-24 border-b border-[#1B4F72]/10">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      
+      {/* Back Button */}
+      <a href="/blog" class="inline-flex items-center gap-2 font-heading font-semibold text-sm text-[#1B4F72] hover:text-[#F39C12] transition-colors mb-12 group">
+        <svg class="w-5 h-5 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        Back to Blog
+      </a>
+
+      {/* Article Header */}
+      <header class="mb-12">
+        <div class="flex items-center gap-3 text-xs text-[#1A1A1A]/50 font-semibold mb-4">
+          <span>{blog.date}</span>
+          <span>•</span>
+          <span>{blog.readTime}</span>
+        </div>
+        <h1 class="font-heading text-4xl sm:text-5xl font-extrabold text-[#1A1A1A] tracking-tight leading-tight mb-8">
+          {blog.title}
+        </h1>
+        
+        <div class="flex items-center gap-3 border-y border-[#1B4F72]/10 py-4">
+          <div class="w-10 h-10 rounded-full bg-[#1B4F72]/10 flex items-center justify-center font-heading font-bold text-[#1B4F72] text-sm">
+            {blog.author[0]}
+          </div>
+          <div>
+            <p class="text-[#1A1A1A]/80 text-sm font-bold">{blog.author}</p>
+            <p class="text-[#1A1A1A]/40 text-xs font-semibold">Author, Coastline Creative</p>
+          </div>
+        </div>
+      </header>
+
+      {/* Article Body */}
+      <div class="font-body text-base text-[#1A1A1A]/85 leading-relaxed space-y-6">
+        <p class="text-lg font-medium text-[#1A1A1A] leading-relaxed mb-8 italic">
+          {blog.excerpt}
+        </p>
+
+        {paragraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
+
+    </div>
+  </article>
+</Layout>
